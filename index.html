@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2D3Dwin</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0 0 80px 0;
+      background: #120e05;
+      color: #fff6cc;
+      font-family: sans-serif;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1f1707;
+      color: #ffd700;
+      padding: 14px 16px;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      border-bottom: 1px solid #5c4712;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .sync-btn {
+      background: #2b2009;
+      color: #ffd700;
+      border: 1px solid #ffd700;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .box {
+      margin: 14px;
+      padding: 18px;
+      background: #1b1407;
+      border: 1px solid #7a5c14;
+      border-radius: 14px;
+      text-align: center;
+    }
+    .big {
+      font-size: 72px;
+      font-weight: 900;
+      color: #ffd700;
+      margin: 8px 0;
+    }
+    .row2 {
+      display: flex;
+      gap: 10px;
+      margin: 14px;
+    }
+    .mini {
+      flex: 1;
+      background: #1b1407;
+      border: 1px solid #664d10;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .split-cell {
+      background: #120e05;
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 8px;
+      padding: 8px 4px;
+    }
+    .split-label {
+      font-size: 11px;
+      color: #d6be72;
+      margin-bottom: 3px;
+    }
+    .split-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffd700;
+    }
+    .page {
+      display: none;
+    }
+    .show {
+      display: block;
+    }
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      background: #0d0902;
+      border-top: 1px solid #664d10;
+      z-index: 30;
+    }
+    .nav button {
+      flex: 1;
+      padding: 14px 6px;
+      background: none;
+      border: none;
+      color: #aa8e39;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .nav button.active {
+      color: #ffd700;
+      background: #241a06;
+    }
+    input, button.go {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ffd700;
+      background: #120e05;
+      color: #ffd700;
+      font-size: 14px;
+    }
+    button.go {
+      background: #ffd700;
+      color: #120e05;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .card {
+      margin: 10px 14px;
+      padding: 12px;
+      background: #1b1407;
+      border: 1px solid #5c4712;
+      border-radius: 12px;
+    }
+    .status-line {
+      font-size: 11px;
+      color: #d6be72;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top">
+    <span>2D3Dwin</span>
+    <button type="button" class="sync-btn" onclick="updateAll()">🔄 UPDATE</button>
+  </div>
+
+  <!-- 1. LIVE -->
+  <div id="p-live" class="page show">
+    <div class="box">
+      <div id="liveTag">2D3Dwin LIVE / LAST</div>
+      <div id="liveNum" class="big">96</div>
+      <div id="liveInfo">SET: 1440.29 | VALUE: 52376.84</div>
+      <div id="syncStatus" class="status-line">Checking updates...</div>
+    </div>
+
+    <div class="row2">
+      <div class="mini">
+        <div>12:01 PM</div>
+        <div id="n12" style="font-size:28px; font-weight:900; color:#ffd700;">98</div>
+        <div id="s12" style="font-size:11px; color:#bfa968;">SET: 1432.09</div>
+      </div>
+      <div class="mini">
+        <div>4:30 PM</div>
+        <div id="n16" style="font-size:28px; font-weight:900; color:#ffd700;">96</div>
+        <div id="s16" style="font-size:11px; color:#bfa968;">SET: 1440.29</div>
+      </div>
+    </div>
+
+    <!-- 9:30 AM (Modern / Internet ခွဲပြခြင်း) -->
+    <div class="card">
+      <div style="color:#ffd700; font-weight:bold; font-size:13px; text-align:center;">9:30 AM</div>
+      <div class="split-grid">
+        <div class="split-cell">
+          <div class="split-label">Modern</div>
+          <div id="m930" class="split-num">--</div>
+        </div>
+        <div class="split-cell">
+          <div class="split-label">Internet</div>
+          <div id="i930" class="split-num">--</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2:00 PM (Modern / Internet ခွဲပြခြင်း) -->
+    <div class="card">
+      <div style="color:#ffd700; font-weight:bold; font-size:13px; text-align:center;">2:00 PM</div>
+      <div class="split-grid">
+        <div class="split-cell">
+          <div class="split-label">Modern</div>
+          <div id="m200" class="split-num">--</div>
+        </div>
+        <div class="split-cell">
+          <div class="split-label">Internet</div>
+          <div id="i200" class="split-num">--</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="color:#ffd700; font-size:13px;">ယခင်ရက်စွဲ ထွက်ဂဏန်းများ</strong>
+        <button type="button" onclick="showTab('hist')" style="background:none; border:none; color:#ffd700; font-size:12px; text-decoration:underline; cursor:pointer;">အားလုံးကြည့်ရန် →</button>
+      </div>
+      <div id="homeHist" style="font-size:13px; line-height:1.8;">Loading...</div>
+    </div>
+  </div>
+
+  <!-- 2. HISTORY -->
+  <div id="p-hist" class="page">
+    <div class="card">
+      <div style="margin-bottom:8px; color:#ffd700; font-weight:bold;">ရက်စွဲအလိုက် ပြန်ကြည့်ရန်</div>
+      <input type="date" id="dInput">
+      <button type="button" class="go" onclick="searchDate()">ရှာမည်</button>
+      <button type="button" class="go" onclick="renderHist()">အားလုံး</button>
+    </div>
+    <div id="histOut"></div>
+  </div>
+
+  <!-- 3. 3D -->
+  <div id="p-3d" class="page">
+    <div class="box">
+      <div>LATEST 3D</div>
+      <div id="d3Big" class="big">---</div>
+      <div id="d3Date">-</div>
+    </div>
+    <div id="d3List"></div>
+  </div>
+
+  <div class="nav">
+    <button type="button" id="t-live" class="active" onclick="showTab('live')">LIVE</button>
+    <button type="button" id="t-hist" onclick="showTab('hist')">HISTORY</button>
+    <button type="button" id="t-3d" onclick="showTab('3d')">3D</button>
+  </div>
+
+  <script>
+    // ==========================================
+    // ကိုယ်တိုင် ထည့်သွင်း/ပြင်ဆင်ရမည့် ဂဏန်းများ
+    // ==========================================
+    const MANUAL_EXTRA = {
+      m930: '08', // 9:30 AM Modern
+      i930: '63', // 9:30 AM Internet
+      m200: '91', // 2:00 PM Modern
+      i200: '18'  // 2:00 PM Internet
+    };
+
+    const MANUAL_3D = [ 
+      { date: '2026-11-16', code: '654' },
+      { date: '2026-11-01', code: '224' },
+      { date: '2026-10-16', code: '781' }]
+    // ==========================================
+
+    const LIVE_API = 'https://api.thaistock2d.com/live';
+    const HIST_API = 'https://api.thaistock2d.com/2d_result';
+
+    let records = JSON.parse(localStorage.getItem('WIN2D3D_RECORDS') || 'null') || [
+      { date: '2026-11-27', d12: '98', d16: '96', s12: '1432.09', s16: '1440.29' },
+      { date: '2026-11-26', d12: '42', d16: '75', s12: '1428.15', s16: '1435.40' },
+      { date: '2026-11-25', d12: '19', d16: '64', s12: '1421.80', s16: '1426.55' }
+    ];
+
+    function hasVal(v) {
+      return v !== undefined && v !== null && String(v).trim() !== '' && String(v).trim() !== '--';
+    }
+
+    function applyExtra() {
+      document.getElementById('m930').innerText = hasVal(MANUAL_EXTRA.m930) ? MANUAL_EXTRA.m930 : '--';
+      document.getElementById('i930').innerText = hasVal(MANUAL_EXTRA.i930) ? MANUAL_EXTRA.i930 : '--';
+      document.getElementById('m200').innerText = hasVal(MANUAL_EXTRA.m200) ? MANUAL_EXTRA.m200 : '--';
+      document.getElementById('i200').innerText = hasVal(MANUAL_EXTRA.i200) ? MANUAL_EXTRA.i200 : '--';
+    }
+
+    function render3D() {
+      const big = document.getElementById('d3Big');
+      const dateEl = document.getElementById('d3Date');
+      const listEl = document.getElementById('d3List');
+
+      if (!MANUAL_3D || MANUAL_3D.length === 0) {
+        big.innerText = '---';
+        dateEl.innerText = '3D ဂဏန်း မရှိသေးပါ';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      big.innerText = MANUAL_3D[0].code;
+      dateEl.innerText = 'ရက်စွဲ: ' + MANUAL_3D[0].date;
+
+      listEl.innerHTML = MANUAL_3D.map(item =>
+        '<div class="card" style="display:flex; justify-content:space-between; align-items:center;">' +
+          '<span>📅 ' + item.date + '</span>' +
+          '<strong style="color:#ffd700; font-size:22px; letter-spacing:3px;">' + item.code + '</strong>' +
+        '</div>'
+      ).join('');
+    }
+
+    function showTab(name) {
+      document.getElementById('p-live').classList.remove('show');
+      document.getElementById('p-hist').classList.remove('show');
+      document.getElementById('p-3d').classList.remove('show');
+
+      document.getElementById('t-live').classList.remove('active');
+      document.getElementById('t-hist').classList.remove('active');
+      document.getElementById('t-3d').classList.remove('active');
+
+      if (name === 'live') {
+        document.getElementById('p-live').classList.add('show');
+        document.getElementById('t-live').classList.add('active');
+      } else if (name === 'hist') {
+        document.getElementById('p-hist').classList.add('show');
+        document.getElementById('t-hist').classList.add('active');
+        renderHist(records);
+      } else if (name === '3d') {
+        document.getElementById('p-3d').classList.add('show');
+        document.getElementById('t-3d').classList.add('active');
+        render3D();
+      }
+    }
+
+    function applyLive(d) {
+      if (!d) return;
+
+      let r12 = null;
+      let r16 = null;
+      if (Array.isArray(d.result)) {
+        d.result.forEach(item => {
+          if (item.open_time === '12:01:00') r12 = item;
+          if (item.open_time === '16:30:00') r16 = item;
+        });
+      }
+
+      if (r12 && hasVal(r12.twod)) {
+        document.getElementById('n12').innerText = r12.twod;
+        if (hasVal(r12.set)) document.getElementById('s12').innerText = 'SET: ' + r12.set;
+      }
+      if (r16 && hasVal(r16.twod)) {
+        document.getElementById('n16').innerText = r16.twod;
+        if (hasVal(r16.set)) document.getElementById('s16').innerText = 'SET: ' + r16.set;
+      }
+
+      const live = d.live || {};
+      const fallbackSlot = (r16 && hasVal(r16.twod)) ? r16 : ((r12 && hasVal(r12.twod)) ? r12 : null);
+
+      if (hasVal(live.twod)) {
+        document.getElementById('liveTag').innerText = '2D3Dwin LIVE';
+        document.getElementById('liveNum').innerText = live.twod;
+        document.getElementById('liveInfo').innerText = 'SET: ' + (live.set || '-') + ' | VALUE: ' + (live.value || '-');
+      } else if (fallbackSlot) {
+        document.getElementById('liveTag').innerText = '2D3Dwin LAST (' + (fallbackSlot.open_time || '') + ')';
+        document.getElementById('liveNum').innerText = fallbackSlot.twod;
+        document.getElementById('liveInfo').innerText = 'SET: ' + (fallbackSlot.set || '-') + ' | VALUE: ' + (fallbackSlot.value || '-');
+      }
+
+      const nowStr = live.time || new Date().toLocaleTimeString();
+      document.getElementById('syncStatus').innerText = 'Updated: ' + nowStr;
+    }
+
+    function normalizeHistory(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      return rawList.map(item => {
+        let d12 = '--', d16 = '--', s12 = '-', s16 = '-';
+        if (Array.isArray(item.child)) {
+          item.child.forEach(c => {
+            if (c.time === '12:01:00') {
+              d12 = c.twod || '--';
+              s12 = c.set || '-';
+            }
+            if (c.time === '16:30:00') {
+              d16 = c.twod || '--';
+              s16 = c.set || '-';
+            }
+          });
+        }
+        return {
+          date: item.date || item.update_date || '-',
+          d12: item.d12 || d12,
+          d16: item.d16 || d16,
+          s12: item.s12 || s12,
+          s16: item.s16 || s16
+        };
+      }).filter(x => x.date !== '-');
+    }
+
+    function renderHomeHist() {
+      const box = document.getElementById('homeHist');
+      box.innerHTML = records.slice(0, 4).map(r =>
+        '<div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid rgba(255,215,0,0.1);">' +
+          '<span>' + r.date + '</span>' +
+          '<strong style="color:#ffd700;">12:01 → ' + r.d12 + ' | 4:30 → ' + r.d16 + '</strong>' +
+        '</div>'
+      ).join('');
+    }
+
+    function renderHist(list) {
+      const data = list || records;
+      const out = document.getElementById('histOut');
+      if (!data || data.length === 0) {
+        out.innerHTML = '<div class="card">မှတ်တမ်း မရှိပါ</div>';
+        return;
+      }
+      out.innerHTML = data.map(r =>
+        '<div class="card">' +
+          '<div style="color:#ffd700; font-weight:bold; margin-bottom:6px;">📅 ' + r.date + '</div>' +
+          '<div>12:01 PM → <strong style="color:#ffd700; font-size:20px;">' + r.d12 + '</strong> <span style="font-size:11px; color:#bfa968;">(SET: ' + r.s12 + ')</span></div>' +
+          '<div style="margin-top:4px;">4:30 PM → <strong style="color:#ffd700; font-size:20px;">' + r.d16 + '</strong> <span style="font-size:11px; color:#bfa968;">(SET: ' + r.s16 + ')</span></div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function searchDate() {
+      const val = document.getElementById('dInput').value;
+      if (!val) return;
+      renderHist(records.filter(r => r.date === val));
+    }
+
+    function fetchLiveUpdate() {
+      const savedLive = localStorage.getItem('WIN2D3D_CACHED_LIVE');
+      if (savedLive) {
+        try { applyLive(JSON.parse(savedLive)); } catch (_) {}
+      }
+
+      fetch(LIVE_API + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(r => r.json())
+        .then(d => {
+          localStorage.setItem('WIN2D3D_CACHED_LIVE', JSON.stringify(d));
+          applyLive(d);
+        })
+        .catch(() => {
+          document.getElementById('syncStatus').innerText = 'Offline / Retrying (' + new Date().toLocaleTimeString() + ')';
+        });
+    }
+
+    function fetchHistoryUpdate() {
+      renderHomeHist();
+      fetch(HIST_API + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(r => r.json())
+        .then(raw => {
+          const parsed = normalizeHistory(raw);
+          if (parsed.length > 0) {
+            records = parsed;
+            localStorage.setItem('WIN2D3D_RECORDS', JSON.stringify(records));
+            renderHomeHist();
+            if (document.getElementById('p-hist').classList.contains('show')) {
+              renderHist(records);
+            }
+          }
+        })
+        .catch(() => {
+          renderHomeHist();
+        });
+    }
+
+    function updateAll() {
+      applyExtra();
+      render3D();
+      fetchLiveUpdate();
+      fetchHistoryUpdate();
+    }
+
+    updateAll();
+    setInterval(fetchLiveUpdate, 3000);
+    setInterval(fetchHistoryUpdate, 15000);
+  </script>
+</body>
+</html>
