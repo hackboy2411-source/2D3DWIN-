@@ -332,7 +332,7 @@
       i200: '18'  // 2:00 PM Internet
     };
 
-    const MANUAL_3D = [ 
+    const MANUAL_3D = [  { date: '2026-12-01', code: '834' },
       { date: '2026-11-16', code: '654' },
       { date: '2026-11-01', code: '224' },
       { date: '2026-10-16', code: '781' }]
@@ -352,7 +352,7 @@
     }
 
     function applyExtra() {
-      document.getElementById('m930').innerText = hasVal(MANUAL_EXTRA.m930) ? MANUAL_EXTRA.m930 : '--';
+      document.('m930').innerText = hasVal(MANUAL_EXTRA.m930) ? MANUAL_EXTRA.m930 : '--';
       document.getElementById('i930').innerText = hasVal(MANUAL_EXTRA.i930) ? MANUAL_EXTRA.i930 : '--';
       document.getElementById('m200').innerText = hasVal(MANUAL_EXTRA.m200) ? MANUAL_EXTRA.m200 : '--';
       document.getElementById('i200').innerText = hasVal(MANUAL_EXTRA.i200) ? MANUAL_EXTRA.i200 : '--';
