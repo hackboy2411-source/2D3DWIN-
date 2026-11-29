@@ -144,7 +144,89 @@
     }
   </style>
 </head>
-<body>
+<body><!-- App စဖွင့်ချိန် ပေါ်မည့် အသိပေးစာ Popup (Overlay) -->
+<div id="welcomeModal" style="
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 99999;
+">
+  <!-- ဒီ Box အတွင်းပိုင်း နှိပ်ရင် မပိတ်ဘူး (အပြင်ဘက် Overlay နှိပ်မှ ပိတ်မယ်) -->
+  <div id="welcomeBox" onclick="event.stopPropagation();" style="
+    width: 100%;
+    max-width: 380px;
+    background: linear-gradient(145deg, #1b1608, #111111);
+    border: 1.5px solid #d4af37;
+    border-radius: 16px;
+    padding: 22px 20px;
+    color: #ffffff;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+    text-align: center;
+    font-family: sans-serif;
+  ">
+    <div style="
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #ffd700;
+      margin-bottom: 10px;
+    ">
+      📢 အသိပေးချက် · 2D3Dwin
+    </div>
+
+    <p style="
+      margin: 0 0 16px 0;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #f5f5f5;
+    ">
+      ကျွန်တော့် ဆော့ဝဲလေးက အသစ်လေးပါ။ ဒါကတော့ ကျွန်တော့် Telegram Channel လေးပါ။
+    </p>
+
+    <a href="https://t.me/mfm2162026" target="_blank" rel="noopener noreferrer" style="
+      display: inline-block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #d4af37, #f5d061);
+      color: #111111;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      word-break: break-all;
+    ">
+      ✈️ Telegram Channel သို့ ဝင်ရန်<br>
+      <span style="font-size: 12px; font-weight: 600;">https://t.me/your_telegram_channel</span>
+    </a>
+
+    <div style="
+      margin-top: 14px;
+      font-size: 12px;
+      color: #bdbdbd;
+    ">
+      ပိတ်ရန် အပြင်ဘက် (အမှောင်နေရာ) ကို နှိပ်ပါ
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const modal = document.getElementById("welcomeModal");
+    if (!modal) return;
+
+    // အပြင်ဘက် Overlay ကို နှိပ်မှ Popup ပျောက်သွားမည်
+    modal.addEventListener("click", function () {
+      modal.style.display = "none";
+    });
+  })();
+</script>
+
 
   <div class="top">
     <span>2D3Dwin</span>
