@@ -583,7 +583,16 @@
 
     updateAll();
     setInterval(fetchLiveUpdate, 3000);
-    setInterval(fetchHistoryUpdate, 15000);
+    setInterval(fetchHistoryUpdate, 15000);fetch('./extra.json?t=' + Date.now())
+  .then(response => response.json())
+  .then(data => {
+    if (data.m930) document.getElementById('m930').innerText = data.m930;
+    if (data.i930) document.getElementById('i930').innerText = data.i930;
+    if (data.m200) document.getElementById('m200').innerText = data.m200;
+    if (data.i200) document.getElementById('i200').innerText = data.i200;
+  })
+  .catch(() => console.log("Could not load extra.json"));
+
   </script>
 </body>
 </html>
