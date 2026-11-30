@@ -583,8 +583,7 @@
 
     updateAll();
     setInterval(fetchLiveUpdate, 3000);
-    setInterval(fetchHistoryUpdate, 15000);
-    fetch('./extra.json?t=' + Date.now())
+    setInterval(fetchHistoryUpdate, 15000);fetch('./extra.json?t=' + Date.now())
   .then(response => response.json())
   .then(data => {
     if (data.m930) document.getElementById('m930').innerText = data.m930;
