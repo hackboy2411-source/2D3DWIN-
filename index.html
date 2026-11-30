@@ -592,7 +592,18 @@
     if (data.i200) document.getElementById('i200').innerText = data.i200;
   })
   .catch(() => console.log("Could not load extra.json"));
+    function applyLive(d) {
+      if (!d) return;
 
-  </script>
-</body>
-</html>
+      const { dateStr, minutes } = getMyanmarNow();
+      const live = d.live || {};
+      const rawDateStr = String(live.date || live.time || d.date || '');
+      const isTodayData = rawDateStr.includes(dateStr) || rawDateStr === '';
+
+      let r12 = null;
+      let r16 = null;
+      if (isTodayData && Array.isArray(d.result)) {
+        d.result.forEach(item => {
+          const t = String(item.open_time || item.time || '');
+          if ((t.startsWith('12:01')) && minutes >= (12 * 60 + 1)) r12 = item;
+          
