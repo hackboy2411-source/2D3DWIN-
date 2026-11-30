@@ -144,89 +144,86 @@
     }
   </style>
 </head>
-<body><!-- App စဖွင့်ချိန် ပေါ်မည့် အသိပေးစာ Popup (Overlay) -->
-<div id="welcomeModal" style="
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.78);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 99999;
-">
-  <!-- ဒီ Box အတွင်းပိုင်း နှိပ်ရင် မပိတ်ဘူး (အပြင်ဘက် Overlay နှိပ်မှ ပိတ်မယ်) -->
-  <div id="welcomeBox" onclick="event.stopPropagation();" style="
-    width: 100%;
-    max-width: 380px;
-    background: linear-gradient(145deg, #1b1608, #111111);
-    border: 1.5px solid #d4af37;
-    border-radius: 16px;
-    padding: 22px 20px;
-    color: #ffffff;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
-    text-align: center;
-    font-family: sans-serif;
+<body>
+  <!-- App စဖွင့်ချိန် ပေါ်မည့် အသိပေးစာ Popup (Overlay) -->
+  <div id="welcomeModal" style="
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 99999;
   ">
-    <div style="
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #ffd700;
-      margin-bottom: 10px;
-    ">
-      📢 အသိပေးချက် · 2D3Dwin
-    </div>
-
-    <p style="
-      margin: 0 0 16px 0;
-      font-size: 15px;
-      line-height: 1.7;
-      color: #f5f5f5;
-    ">
-      ကျွန်တော့် ဆော့ဝဲလေးက အသစ်လေးပါ။ ဒါကတော့ ကျွန်တော့် Telegram Channel လေးပါ။
-    </p>
-
-    <a href="https://t.me/mfm2162026" target="_blank" rel="noopener noreferrer" style="
-      display: inline-block;
+    <div id="welcomeBox" onclick="event.stopPropagation();" style="
       width: 100%;
-      box-sizing: border-box;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #d4af37, #f5d061);
-      color: #111111;
-      font-weight: 700;
-      font-size: 14px;
-      text-decoration: none;
-      word-break: break-all;
+      max-width: 380px;
+      background: linear-gradient(145deg, #1b1608, #111111);
+      border: 1.5px solid #d4af37;
+      border-radius: 16px;
+      padding: 22px 20px;
+      color: #ffffff;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+      text-align: center;
+      font-family: sans-serif;
     ">
-      ✈️ Telegram Channel သို့ ဝင်ရန်<br>
-      <span style="font-size: 12px; font-weight: 600;">https://t.me/your_telegram_channel</span>
-    </a>
+      <div style="
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #ffd700;
+        margin-bottom: 10px;
+      ">
+        📢 အသိပေးချက် · 2D3Dwin
+      </div>
 
-    <div style="
-      margin-top: 14px;
-      font-size: 12px;
-      color: #bdbdbd;
-    ">
-      ပိတ်ရန် အပြင်ဘက် (အမှောင်နေရာ) ကို နှိပ်ပါ
+      <p style="
+        margin: 0 0 16px 0;
+        font-size: 15px;
+        line-height: 1.7;
+        color: #f5f5f5;
+      ">
+        ကျွန်တော့် ဆော့ဝဲလေးက အသစ်လေးပါ။ ဒါကတော့ ကျွန်တော့် Telegram Channel လေးပါ။
+      </p>
+
+      <a href="https://t.me/mfm2162026" target="_blank" rel="noopener noreferrer" style="
+        display: inline-block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #d4af37, #f5d061);
+        color: #111111;
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none;
+        word-break: break-all;
+      ">
+        ✈️ Telegram Channel သို့ ဝင်ရန်<br>
+        <span style="font-size: 12px; font-weight: 600;">https://t.me/mfm2162026</span>
+      </a>
+
+      <div style="
+        margin-top: 14px;
+        font-size: 12px;
+        color: #bdbdbd;
+      ">
+        ပိတ်ရန် အပြင်ဘက် (အမှောင်နေရာ) ကို နှိပ်ပါ
+      </div>
     </div>
   </div>
-</div>
 
-<script>
-  (function () {
-    const modal = document.getElementById("welcomeModal");
-    if (!modal) return;
-
-    // အပြင်ဘက် Overlay ကို နှိပ်မှ Popup ပျောက်သွားမည်
-    modal.addEventListener("click", function () {
-      modal.style.display = "none";
-    });
-  })();
-</script>
-
+  <script>
+    (function () {
+      const modal = document.getElementById("welcomeModal");
+      if (!modal) return;
+      modal.addEventListener("click", function () {
+        modal.style.display = "none";
+      });
+    })();
+  </script>
 
   <div class="top">
     <span>2D3Dwin</span>
@@ -236,22 +233,22 @@
   <!-- 1. LIVE -->
   <div id="p-live" class="page show">
     <div class="box">
-      <div id="liveTag">2D3Dwin LIVE / LAST</div>
-      <div id="liveNum" class="big">96</div>
-      <div id="liveInfo">SET: 1440.29 | VALUE: 52376.84</div>
+      <div id="liveTag">2D3Dwin LIVE</div>
+      <div id="liveNum" class="big">--</div>
+      <div id="liveInfo">SET: -- | VALUE: --</div>
       <div id="syncStatus" class="status-line">Checking updates...</div>
     </div>
 
     <div class="row2">
       <div class="mini">
         <div>12:01 PM</div>
-        <div id="n12" style="font-size:28px; font-weight:900; color:#ffd700;">98</div>
-        <div id="s12" style="font-size:11px; color:#bfa968;">SET: 1432.09</div>
+        <div id="n12" style="font-size:28px; font-weight:900; color:#ffd700;">--</div>
+        <div id="s12" style="font-size:11px; color:#bfa968;">SET: --</div>
       </div>
       <div class="mini">
         <div>4:30 PM</div>
-        <div id="n16" style="font-size:28px; font-weight:900; color:#ffd700;">96</div>
-        <div id="s16" style="font-size:11px; color:#bfa968;">SET: 1440.29</div>
+        <div id="n16" style="font-size:28px; font-weight:900; color:#ffd700;">--</div>
+        <div id="s16" style="font-size:11px; color:#bfa968;">SET: --</div>
       </div>
     </div>
 
@@ -324,18 +321,21 @@
   <script>
     // ==========================================
     // ကိုယ်တိုင် ထည့်သွင်း/ပြင်ဆင်ရမည့် ဂဏန်းများ
+    // (ဒီနေ့အတွက် ဂဏန်းထွက်မှ ထည့်ပါ၊ မထွက်သေးရင် '' ထားပါ)
     // ==========================================
     const MANUAL_EXTRA = {
-      m930: '08', // 9:30 AM Modern
-      i930: '63', // 9:30 AM Internet
-      m200: '91', // 2:00 PM Modern
-      i200: '18'  // 2:00 PM Internet
+      date: '', // ဥပမာ '2026-11-30' (ဒီနေ့ရက်စွဲနဲ့ တူမှ ပြမယ်)
+      m930: '', // 9:30 AM Modern
+      i930: '', // 9:30 AM Internet
+      m200: '', // 2:00 PM Modern
+      i200: ''  // 2:00 PM Internet
     };
 
-    const MANUAL_3D = [  { date: '2026-12-01', code: '834' },
+    const MANUAL_3D = [
       { date: '2026-11-16', code: '654' },
       { date: '2026-11-01', code: '224' },
-      { date: '2026-10-16', code: '781' }]
+      { date: '2026-10-16', code: '781' }
+    ];
     // ==========================================
 
     const LIVE_API = 'https://api.thaistock2d.com/live';
@@ -347,15 +347,34 @@
       { date: '2026-11-25', d12: '19', d16: '64', s12: '1421.80', s16: '1426.55' }
     ];
 
+    function getMyanmarNow() {
+      const now = new Date();
+      const mm = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Yangon' }));
+      const yyyy = mm.getFullYear();
+      const month = String(mm.getMonth() + 1).padStart(2, '0');
+      const day = String(mm.getDate()).padStart(2, '0');
+      const minutes = mm.getHours() * 60 + mm.getMinutes();
+      return {
+        dateStr: `${yyyy}-${month}-${day}`,
+        minutes
+      };
+    }
+
     function hasVal(v) {
-      return v !== undefined && v !== null && String(v).trim() !== '' && String(v).trim() !== '--';
+      return v !== undefined && v !== null && String(v).trim() !== '' && String(v).trim() !== '--' && String(v).trim() !== '-';
     }
 
     function applyExtra() {
-      document.getElementById('m930').innerText = hasVal(MANUAL_EXTRA.m930) ? MANUAL_EXTRA.m930 : '--';
-      document.getElementById('i930').innerText = hasVal(MANUAL_EXTRA.i930) ? MANUAL_EXTRA.i930 : '--';
-      document.getElementById('m200').innerText = hasVal(MANUAL_EXTRA.m200) ? MANUAL_EXTRA.m200 : '--';
-      document.getElementById('i200').innerText = hasVal(MANUAL_EXTRA.i200) ? MANUAL_EXTRA.i200 : '--';
+      const { dateStr, minutes } = getMyanmarNow();
+      const isTodayExtra = MANUAL_EXTRA.date === dateStr;
+
+      const show930 = isTodayExtra && minutes >= (9 * 60 + 30);
+      const show200 = isTodayExtra && minutes >= (14 * 60 + 0);
+
+      document.getElementById('m930').innerText = (show930 && hasVal(MANUAL_EXTRA.m930)) ? MANUAL_EXTRA.m930 : '--';
+      document.getElementById('i930').innerText = (show930 && hasVal(MANUAL_EXTRA.i930)) ? MANUAL_EXTRA.i930 : '--';
+      document.getElementById('m200').innerText = (show200 && hasVal(MANUAL_EXTRA.m200)) ? MANUAL_EXTRA.m200 : '--';
+      document.getElementById('i200').innerText = (show200 && hasVal(MANUAL_EXTRA.i200)) ? MANUAL_EXTRA.i200 : '--';
     }
 
     function render3D() {
@@ -407,35 +426,46 @@
     function applyLive(d) {
       if (!d) return;
 
+      const { dateStr, minutes } = getMyanmarNow();
+      const live = d.live || {};
+      const apiDate = String(live.date || d.date || '').slice(0, 10);
+      const isTodayData = apiDate === dateStr;
+
+      // 12:01 PM (12:01) ရောက်မှသာ 12:01 PM ဂဏန်းပြမည်
       let r12 = null;
       let r16 = null;
-      if (Array.isArray(d.result)) {
+      if (isTodayData && Array.isArray(d.result)) {
         d.result.forEach(item => {
-          if (item.open_time === '12:01:00') r12 = item;
-          if (item.open_time === '16:30:00') r16 = item;
+          if (item.open_time === '12:01:00' && minutes >= (12 * 60 + 1)) r12 = item;
+          if (item.open_time === '16:30:00' && minutes >= (16 * 60 + 30)) r16 = item;
         });
       }
 
       if (r12 && hasVal(r12.twod)) {
         document.getElementById('n12').innerText = r12.twod;
-        if (hasVal(r12.set)) document.getElementById('s12').innerText = 'SET: ' + r12.set;
+        document.getElementById('s12').innerText = 'SET: ' + (r12.set || '--');
+      } else {
+        document.getElementById('n12').innerText = '--';
+        document.getElementById('s12').innerText = 'SET: --';
       }
+
       if (r16 && hasVal(r16.twod)) {
         document.getElementById('n16').innerText = r16.twod;
-        if (hasVal(r16.set)) document.getElementById('s16').innerText = 'SET: ' + r16.set;
+        document.getElementById('s16').innerText = 'SET: ' + (r16.set || '--');
+      } else {
+        document.getElementById('n16').innerText = '--';
+        document.getElementById('s16').innerText = 'SET: --';
       }
 
-      const live = d.live || {};
-      const fallbackSlot = (r16 && hasVal(r16.twod)) ? r16 : ((r12 && hasVal(r12.twod)) ? r12 : null);
-
-      if (hasVal(live.twod)) {
+      // Live Box: ဒီနေ့ရက်စွဲ ဒေတာဖြစ်မှသာ ပြမည်
+      if (isTodayData && hasVal(live.twod)) {
         document.getElementById('liveTag').innerText = '2D3Dwin LIVE';
         document.getElementById('liveNum').innerText = live.twod;
-        document.getElementById('liveInfo').innerText = 'SET: ' + (live.set || '-') + ' | VALUE: ' + (live.value || '-');
-      } else if (fallbackSlot) {
-        document.getElementById('liveTag').innerText = '2D3Dwin LAST (' + (fallbackSlot.open_time || '') + ')';
-        document.getElementById('liveNum').innerText = fallbackSlot.twod;
-        document.getElementById('liveInfo').innerText = 'SET: ' + (fallbackSlot.set || '-') + ' | VALUE: ' + (fallbackSlot.value || '-');
+        document.getElementById('liveInfo').innerText = 'SET: ' + (live.set || '--') + ' | VALUE: ' + (live.value || '--');
+      } else {
+        document.getElementById('liveTag').innerText = '2D3Dwin LIVE';
+        document.getElementById('liveNum').innerText = '--';
+        document.getElementById('liveInfo').innerText = 'SET: -- | VALUE: --';
       }
 
       const nowStr = live.time || new Date().toLocaleTimeString();
@@ -444,22 +474,29 @@
 
     function normalizeHistory(rawList) {
       if (!Array.isArray(rawList)) return [];
+      const { dateStr, minutes } = getMyanmarNow();
+
       return rawList.map(item => {
-        let d12 = '--', d16 = '--', s12 = '-', s16 = '-';
+        let d12 = '--', d16 = '--', s12 = '--', s16 = '--';
+        const rowDate = item.date || item.update_date || '-';
+
         if (Array.isArray(item.child)) {
           item.child.forEach(c => {
             if (c.time === '12:01:00') {
-              d12 = c.twod || '--';
-              s12 = c.set || '-';
+              const allow12 = (rowDate !== dateStr) || (minutes >= (12 * 60 + 1));
+              d12 = (allow12 && hasVal(c.twod)) ? c.twod : '--';
+              s12 = (allow12 && hasVal(c.set)) ? c.set : '--';
             }
             if (c.time === '16:30:00') {
-              d16 = c.twod || '--';
-              s16 = c.set || '-';
+              const allow16 = (rowDate !== dateStr) || (minutes >= (16 * 60 + 30));
+              d16 = (allow16 && hasVal(c.twod)) ? c.twod : '--';
+              s16 = (allow16 && hasVal(c.set)) ? c.set : '--';
             }
           });
         }
+
         return {
-          date: item.date || item.update_date || '-',
+          date: rowDate,
           d12: item.d12 || d12,
           d16: item.d16 || d16,
           s12: item.s12 || s12,
